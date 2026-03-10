@@ -1,13 +1,43 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>crystal</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>crystal</title>
+</head>
+
+<body>
+  <!-- 
+    Created by omni.vi March 2026 for the "Tales of Agora Road Demo Disc" Game Jam.
+    https://forum.agoraroad.com/index.php?threads/game-jam-tales-of-agora-road-demo-disc.8697/
+
+    Bundled with vite. Original Source Code @ https://github.com/antecomp/cball
+  -->
+
+  <main>
+    <div id="ball">
+      <div id="vcon">
+        <div class="vision" id="top" style="background-image: url('them.png')"></div>
+        <div class="vision" id="bottom" style="background-image: url('them2.png')"></div>
+      </div>
+      <div id="gleam"></div>
+    </div>
+    <div id="controls"></div>
+  </main>
+
+  <svg id="fcon" width="0" height="0">
+    <filter id="disp">
+      <feTurbulence type="turbulence" baseFrequency="0.05" numOctaves="2" result="turbulence">
+        <animate attributeName="baseFrequency" dur="8s" values="0.02 0.05; 0.03 0.06; 0.02 0.05"
+          repeatCount="indefinite" />
+      </feTurbulence>
+      <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="12" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
 </html>

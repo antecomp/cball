@@ -1,25 +1,35 @@
 import './style.css'
-import typescriptLogo from './typescript.svg'
-import viteLogo from '/vite.svg'
-import { setupCounter } from './counter.ts'
 
-//test
-document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="${viteLogo}" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://www.typescriptlang.org/" target="_blank">
-      <img src="${typescriptLogo}" class="logo vanilla" alt="TypeScript logo" />
-    </a>
-    <h1>Vite + TypeScript</h1>
-    <div class="card">
-      <button id="counter" type="button"></button>
-    </div>
-    <p class="read-the-docs">
-      Click on the Vite and TypeScript logos to learn more
-    </p>
-  </div>
-`
+const bottom = document.getElementById('bottom') as HTMLDivElement;
+const top    = document.getElementById('top')    as HTMLDivElement;
 
-setupCounter(document.querySelector<HTMLButtonElement>('#counter')!)
+let showingTop = false;
+
+export function transitionTo(url: string) {
+  if (showingTop) {
+    bottom.style.backgroundImage = `url("${url}")`;
+    top.style.opacity = "0";
+  } else {
+    top.style.backgroundImage = `url("${url}")`;
+    top.style.opacity = "1";
+  }
+
+  showingTop = !showingTop;
+}
+
+const controlsContainer = document.getElementById('controls') as HTMLDivElement;
+for(const mode of ['them.png', 'them2.png', 'them3.png']) {
+  const btn = document.createElement('button');
+  btn.textContent = mode;
+  btn.onclick = () => transitionTo(mode);
+  controlsContainer.appendChild(btn);
+}
+
+
+transitionTo('them.png')
+
+setTimeout(() => transitionTo('them2.png'), 2000);
+
+setTimeout(() => transitionTo('them3.png'), 3000);
+
+setTimeout(() => transitionTo('them.png'), 4000);
