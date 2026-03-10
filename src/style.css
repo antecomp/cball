@@ -65,7 +65,7 @@ main {
     /* aspect-ratio: 1; */
     width: 100%;
     height: 100%;
-    /* filter: url('#disp'); */
+    filter: url('#disp');
     background-size: contain;
     background-position: center center;
     background-repeat: no-repeat;
@@ -81,8 +81,6 @@ main {
   }
 }
 
-
-
 #gleam {
   position: absolute;
   z-index: 10;
@@ -94,8 +92,6 @@ main {
   background: radial-gradient(circle, rgba(0, 0, 0, 0) 40%, rgb(218, 218, 218) 100%);
 }
 
-
-/* Dumb */
 
 #fcon {
   position: absolute;
