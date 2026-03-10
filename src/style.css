@@ -66,18 +66,25 @@ main {
     width: 100%;
     height: 100%;
     filter: url('#disp');
+    -webkit-filter: url('#disp');
     background-size: contain;
     background-position: center center;
     background-repeat: no-repeat;
-
     transition: opacity 400ms ease;
-
+    will-change: opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     position: absolute;
   }
 
   #top {
     opacity: 0;
     z-index: 1;
+  }
+
+  #bottom {
+    z-index: 0;
   }
 }
 
@@ -106,7 +113,7 @@ body::before {
   height: 100%;
   pointer-events: none;
   z-index: 1000;
-  background-image: url('/public/noise.gif');
+  background-image: url('/noise.gif');
   background-repeat: all;
   background-position: 0px 0px;
   mix-blend-mode: color-burn;

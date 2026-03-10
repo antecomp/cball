@@ -6,11 +6,16 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "pake": "npm run build && pake ./dist/index.html --use-local-file",
+    "pake:debug": "npm run build && pake ./dist/index.html --use-local-file --debug"
   },
   "devDependencies": {
     "@types/node": "^25.4.0",
     "typescript": "~5.9.3",
     "vite": "^7.3.1"
+  },
+  "dependencies": {
+    "pake-cli": "^3.10.1"
   }
 }

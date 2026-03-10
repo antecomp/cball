@@ -4,17 +4,46 @@ const bottom = document.getElementById('bottom') as HTMLDivElement;
 const top    = document.getElementById('top')    as HTMLDivElement;
 
 let showingTop = false;
+let transitionToken = 0;
+const imageCache = new Map<string, Promise<void>>();
 
-export function transitionTo(url: string) {
-  if (showingTop) {
-    bottom.style.backgroundImage = `url("${url}")`;
-    top.style.opacity = "0";
-  } else {
-    top.style.backgroundImage = `url("${url}")`;
-    top.style.opacity = "1";
-  }
+function preloadImage(url: string): Promise<void> {
+  const cached = imageCache.get(url);
+  if (cached) return cached;
 
-  showingTop = !showingTop;
+  const img = new Image();
+  img.src = url;
+
+  const pending = typeof img.decode === 'function'
+    ? img.decode().catch(() => undefined)
+    : new Promise<void>((resolve) => {
+      img.onload = () => resolve();
+      img.onerror = () => resolve();
+    });
+
+  imageCache.set(url, pending);
+  return pending;
+}
+
+export async function transitionTo(url: string) {
+  const token = ++transitionToken;
+  const fadeOutTop = showingTop;
+  const hiddenLayer = fadeOutTop ? bottom : top;
+
+  await preloadImage(url);
+  if (token !== transitionToken) return;
+
+  hiddenLayer.style.backgroundImage = `url("${url}")`;
+
+  // Split image swap and opacity change across frames for Safari stability.
+  requestAnimationFrame(() => {
+    if (token !== transitionToken) return;
+    requestAnimationFrame(() => {
+      if (token !== transitionToken) return;
+      top.style.opacity = fadeOutTop ? "0" : "1";
+      showingTop = !fadeOutTop;
+    });
+  });
 }
 
 const controlsContainer = document.getElementById('controls') as HTMLDivElement;
