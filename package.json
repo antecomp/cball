@@ -19,7 +19,9 @@
       "dist/**/*",
       "electron/**/*",
       "package.json"
-    ]
+    ],
+    "asar": true,
+    "electronLanguages": ["en-US"]
   },
   "devDependencies": {
     "@types/node": "^25.4.0",
